@@ -48,7 +48,7 @@ WWWWWW||WWWWWW
 
 (The MIT License)
 
-Copyright (c) 2024 Open2b
+Copyright (c) 2026 Open2b
 
 Copyright (c) 2013 Segment Inc. <friends@segment.com>
 
