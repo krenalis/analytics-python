@@ -3,11 +3,11 @@ import unittest
 import time
 import mock
 
-import meergo.analytics.request
-meergo.analytics.request.verify_ssl_requests = False
+import krenalis.analytics.request
+krenalis.analytics.request.verify_ssl_requests = False
 
-from meergo.analytics.version import VERSION
-from meergo.analytics.client import Client
+from krenalis.analytics.version import VERSION
+from krenalis.analytics.client import Client
 
 def createClient(write_key, **kwargs):
     return Client(write_key, "https://127.0.0.1:8000", **kwargs)
@@ -331,7 +331,7 @@ class TestClient(unittest.TestCase):
 
         # the post function should be called 2 times, with a batch size of 10
         # each time.
-        with mock.patch('meergo.analytics.consumer.post', side_effect=mock_post_fn) \
+        with mock.patch('krenalis.analytics.consumer.post', side_effect=mock_post_fn) \
                 as mock_post:
             for _ in range(20):
                 client.identify('userId', {'trait': 'value'})

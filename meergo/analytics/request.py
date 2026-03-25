@@ -7,8 +7,8 @@ from dateutil.tz import tzutc
 from requests.auth import HTTPBasicAuth
 from requests import sessions
 
-from meergo.analytics.version import VERSION
-from meergo.analytics.utils import remove_trailing_slash
+from krenalis.analytics.version import VERSION
+from krenalis.analytics.utils import remove_trailing_slash
 
 _session = sessions.Session()
 
@@ -16,7 +16,7 @@ verify_ssl_requests = True
 
 def post(write_key, endpoint=None, gzip=False, timeout=15, proxies=None, oauth_manager=None, **kwargs):
     """Post the `kwargs` to the API"""
-    log = logging.getLogger('meergo')
+    log = logging.getLogger('krenalis')
     body = kwargs
     if not "sentAt" in body.keys():
         body["sentAt"] = datetime.now(tz=tzutc()).isoformat()

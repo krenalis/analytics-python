@@ -3,10 +3,10 @@ import unittest
 import json
 import requests
 
-import meergo.analytics.request
-meergo.analytics.request.verify_ssl_requests = False
+import krenalis.analytics.request
+krenalis.analytics.request.verify_ssl_requests = False
 
-from meergo.analytics.request import post, DatetimeSerializer
+from krenalis.analytics.request import post, DatetimeSerializer
 
 test_endpoint = 'https://127.0.0.1:8000'
 

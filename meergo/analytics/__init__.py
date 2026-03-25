@@ -1,6 +1,6 @@
 
-from meergo.analytics.version import VERSION
-from meergo.analytics.client import Client
+from krenalis.analytics.version import VERSION
+from krenalis.analytics.client import Client
 
 __version__ = VERSION
 

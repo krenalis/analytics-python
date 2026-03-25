@@ -6,12 +6,12 @@ import atexit
 import json
 
 from dateutil.tz import tzutc
-from meergo.analytics.oauth_manager import OauthManager
+from krenalis.analytics.oauth_manager import OauthManager
 
-from meergo.analytics.utils import guess_timezone, clean
-from meergo.analytics.consumer import Consumer, MAX_MSG_SIZE
-from meergo.analytics.request import post, DatetimeSerializer
-from meergo.analytics.version import VERSION
+from krenalis.analytics.utils import guess_timezone, clean
+from krenalis.analytics.consumer import Consumer, MAX_MSG_SIZE
+from krenalis.analytics.request import post, DatetimeSerializer
+from krenalis.analytics.version import VERSION
 
 import queue
 
@@ -43,7 +43,7 @@ class Client(object):
 
 
     """Create a new Meergo client."""
-    log = logging.getLogger('meergo')
+    log = logging.getLogger('krenalis')
 
     def __init__(self,
                  write_key=DefaultConfig.write_key,

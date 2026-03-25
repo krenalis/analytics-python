@@ -5,17 +5,17 @@ The Meergo Python SDK lets you send customer event data from your Python applica
 ## Install the Meergo SDK
 
 ```bash
-pip3 install git+https://github.com/meergo/analytics-python
+pip3 install git+https://github.com/krenalis/analytics-python
 ```
 
 ## Using the SDK
 
-💡 We recommend referring to the [Meergo documentation](https://meergo.com) for information on using this SDK.
+💡 We recommend referring to the [Meergo documentation](https://krenalis.com) for information on using this SDK.
 
 It's more comprehensive and provides a general overview as well as a step-by-step guide on how to use this SDK.
 
 ```python
-import meergo.analytics as analytics
+import krenalis.analytics as analytics
 
 analytics.write_key = '<write key>'
 analytics.endpoint = '<endpoint>'
@@ -29,7 +29,7 @@ analytics.track('er56789012', 'Product added to cart', {
 
 To file an issue about the Python SDK for Meergo, please refer to the issues in the main Meergo repository:
 
-[🐞 https://github.com/meergo/meergo/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk](https://github.com/meergo/meergo/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk)
+[🐞 https://github.com/krenalis/krenalis/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk](https://github.com/krenalis/krenalis/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk)
 
 ## License
 

@@ -1,9 +1,9 @@
 import unittest
 
-import meergo.analytics.request
-meergo.analytics.request.verify_ssl_requests = False
+import krenalis.analytics.request
+krenalis.analytics.request.verify_ssl_requests = False
 
-import meergo.analytics as analytics
+import krenalis.analytics as analytics
 
 class TestModule(unittest.TestCase):
 

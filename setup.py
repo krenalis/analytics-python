@@ -6,15 +6,15 @@ try:
 except ImportError:
     from distutils.core import setup
 # Don't import analytics-python module here, since deps may not be installed
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "meergo", "analytics"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "krenalis", "analytics"))
 from version import VERSION
 
 description = "Python SDK for Meergo"
 
 long_description = """
-This is the Python SDK for sending events to Meergo (https://meergo.com).
+This is the Python SDK for sending events to Meergo (https://krenalis.com).
 
-See: https://github.com/meergo/analytics-python.
+See: https://github.com/krenalis/analytics-python.
 """
 
 install_requires = [
@@ -31,10 +31,10 @@ tests_require = [
 ]
 
 setup(
-    name="meergo-analytics-python",
+    name="krenalis-analytics-python",
     version=VERSION,
-    url="https://github.com/meergo/analytics-python",
-    packages=["meergo.analytics", "meergo.analytics.test"],
+    url="https://github.com/krenalis/analytics-python",
+    packages=["krenalis.analytics", "krenalis.analytics.test"],
     python_requires=">=3.10.0",
     license="MIT License",
     install_requires=install_requires,

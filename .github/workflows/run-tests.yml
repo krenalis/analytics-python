@@ -32,7 +32,7 @@ jobs:
           mkcert 127.0.0.1
       - name: Start Python test server with HTTPS
         run: |
-          python meergo/analytics/test/test_server/server.py &
+          python krenalis/analytics/test/test_server/server.py &
         shell: bash
       - name: Run tests
-        run: python -m unittest discover -s meergo
+        run: python -m unittest discover -s krenalis

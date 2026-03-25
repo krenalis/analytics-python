@@ -6,11 +6,11 @@ import mock
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-from meergo.analytics.client import Client
-import meergo.analytics.oauth_manager
+from krenalis.analytics.client import Client
+import krenalis.analytics.oauth_manager
 import requests
-import meergo.analytics.request
-meergo.analytics.request.verify_ssl_requests = False
+import krenalis.analytics.request
+krenalis.analytics.request.verify_ssl_requests = False
 
 privatekey = '''-----BEGIN PRIVATE KEY-----
 MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDVll7uJaH322IN
@@ -81,7 +81,7 @@ mocked_requests_get.error_count = -1
 class TestOauthManager(unittest.TestCase):
     @mock.patch.object(requests.Session, 'post', side_effect=mocked_requests_get)
     def test_oauth_success(self, mock_post):
-        manager = meergo.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:80")
+        manager = krenalis.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:80")
         self.assertEqual(manager.get_token(), "test_token")
         self.assertEqual(manager.max_retries, 3)
         self.assertEqual(manager.scope, "tracking_api:write")
@@ -91,7 +91,7 @@ class TestOauthManager(unittest.TestCase):
 
     @mock.patch.object(requests.Session, 'post', side_effect=mocked_requests_get)
     def test_oauth_fail_unrecoverably(self, mock_post):
-        manager = meergo.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:400")
+        manager = krenalis.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:400")
         with self.assertRaises(Exception) as context:
             manager.get_token()
         self.assertTrue(manager.thread.is_alive)
@@ -100,7 +100,7 @@ class TestOauthManager(unittest.TestCase):
 
     @mock.patch.object(requests.Session, 'post', side_effect=mocked_requests_get)
     def test_oauth_fail_with_retries(self, mock_post):
-        manager = meergo.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:500")
+        manager = krenalis.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:500")
         with self.assertRaises(Exception) as context:
             manager.get_token()
         self.assertTrue(manager.thread.is_alive)
@@ -110,7 +110,7 @@ class TestOauthManager(unittest.TestCase):
     @mock.patch.object(requests.Session, 'post', side_effect=mocked_requests_get)
     @mock.patch('time.sleep', spec=time.sleep) # 429 uses sleep so it won't be interrupted
     def test_oauth_rate_limit_delay(self, mock_sleep, mock_post):
-        manager = meergo.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:429")
+        manager = krenalis.analytics.oauth_manager.OauthManager("id", privatekey, "keyid", "http://127.0.0.1:429")
         manager._poller_loop()
         self.assertTrue(mock_sleep.call_args[0][0] > 1.9 and mock_sleep.call_args[0][0] <= 2.0)
 

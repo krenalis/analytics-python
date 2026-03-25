@@ -6,9 +6,9 @@ import uuid
 from requests import sessions
 import jwt
 
-from meergo.analytics import utils
-from meergo.analytics.request import APIError
-from meergo.analytics.consumer import FatalError
+from krenalis.analytics import utils
+from krenalis.analytics.request import APIError
+from krenalis.analytics.consumer import FatalError
 
 _session = sessions.Session()
 
@@ -31,7 +31,7 @@ class OauthManager(object):
         self.retry_count = 0
         self.clock_skew = 0
         
-        self.log = logging.getLogger('meergo')
+        self.log = logging.getLogger('krenalis')
         self.thread = None
         self.token_mutex = threading.Lock()
         self.token = None

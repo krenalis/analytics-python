@@ -3,16 +3,16 @@ import mock
 import time
 import json
 
-import meergo.analytics.request
-meergo.analytics.request.verify_ssl_requests = False
+import krenalis.analytics.request
+krenalis.analytics.request.verify_ssl_requests = False
 
 try:
     from queue import Queue
 except ImportError:
     from Queue import Queue
 
-from meergo.analytics.consumer import Consumer, MAX_MSG_SIZE
-from meergo.analytics.request import APIError
+from krenalis.analytics.consumer import Consumer, MAX_MSG_SIZE
+from krenalis.analytics.request import APIError
 
 def createConsumer(queue, write_key, **kwargs):
     return Consumer(queue, write_key, endpoint="https://127.0.0.1:8000", **kwargs)
@@ -64,7 +64,7 @@ class TestConsumer(unittest.TestCase):
         upload_interval = 0.3
         consumer = createConsumer(q, 'testsecret', upload_size=10,
                             upload_interval=upload_interval)
-        with mock.patch('meergo.analytics.consumer.post') as mock_post:
+        with mock.patch('krenalis.analytics.consumer.post') as mock_post:
             consumer.start()
             for i in range(0, 3):
                 track = {
@@ -84,7 +84,7 @@ class TestConsumer(unittest.TestCase):
         upload_size = 10
         consumer = createConsumer(q, 'testsecret', upload_size=upload_size,
                             upload_interval=upload_interval)
-        with mock.patch('meergo.analytics.consumer.post') as mock_post:
+        with mock.patch('krenalis.analytics.consumer.post') as mock_post:
             consumer.start()
             for i in range(0, upload_size * 2):
                 track = {
@@ -115,7 +115,7 @@ class TestConsumer(unittest.TestCase):
                 raise expected_exception
         mock_post.call_count = 0
 
-        with mock.patch('meergo.analytics.consumer.post',
+        with mock.patch('krenalis.analytics.consumer.post',
                         mock.Mock(side_effect=mock_post)):
             track = {
                 'type': 'track',
@@ -195,7 +195,7 @@ class TestConsumer(unittest.TestCase):
                             % len(data.encode()))
             return res
 
-        with mock.patch('meergo.analytics.request._session.post',
+        with mock.patch('krenalis.analytics.request._session.post',
                         side_effect=mock_post_fn) as mock_post:
             consumer.start()
             for _ in range(0, n_msgs + 2):

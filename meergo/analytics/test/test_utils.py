@@ -4,7 +4,7 @@ import unittest
 
 from dateutil.tz import tzutc
 
-from meergo.analytics import utils
+from krenalis.analytics import utils
 
 class TestUtils(unittest.TestCase):
 

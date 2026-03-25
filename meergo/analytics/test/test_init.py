@@ -2,13 +2,13 @@ import unittest
 import pkgutil
 import logging
 import sys
-import meergo.analytics as analytics
-from meergo.analytics.client import Client
+import krenalis.analytics as analytics
+from krenalis.analytics.client import Client
 
 
 def all_names():
     for _, modname, _ in pkgutil.iter_modules(__path__):
-        yield 'meergo.analytics.test.' + modname
+        yield 'krenalis.analytics.test.' + modname
 
 
 def all():

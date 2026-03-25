@@ -25,7 +25,7 @@ This file contains information useful for contributing to the Meergo Python SDK.
 4. Start the testing server with:
 
   ```
-  python3 meergo/analytics/test/test_server/server.py
+  python3 krenalis/analytics/test/test_server/server.py
   ```
 
 5. **In another shell**, activate the venv:
