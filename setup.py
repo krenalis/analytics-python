@@ -9,10 +9,10 @@ except ImportError:
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "krenalis", "analytics"))
 from version import VERSION
 
-description = "Python SDK for Meergo"
+description = "Python SDK for Krenalis"
 
 long_description = """
-This is the Python SDK for sending events to Meergo (https://krenalis.com).
+This is the Python SDK for sending events to Krenalis (https://krenalis.com).
 
 See: https://github.com/krenalis/analytics-python.
 """

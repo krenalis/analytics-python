@@ -1,6 +1,6 @@
 # Contributing
 
-This file contains information useful for contributing to the Meergo Python SDK.
+This file contains information useful for contributing to the Krenalis Python SDK.
 
 ## How to test the SDK
 

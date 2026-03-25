@@ -42,7 +42,7 @@ class Client(object):
         oauth_scope = 'tracking_api:write'
 
 
-    """Create a new Meergo client."""
+    """Create a new Krenalis client."""
     log = logging.getLogger('krenalis')
 
     def __init__(self,

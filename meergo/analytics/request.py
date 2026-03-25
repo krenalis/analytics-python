@@ -83,7 +83,7 @@ class APIError(Exception):
         self.code = code
 
     def __str__(self):
-        msg = "[Meergo] {0}: {1} ({2})"
+        msg = "[Krenalis] {0}: {1} ({2})"
         return msg.format(self.code, self.message, self.status)
 
 

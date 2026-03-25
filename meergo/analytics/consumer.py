@@ -18,7 +18,7 @@ class FatalError(Exception):
     def __init__(self, message):
         self.message = message
     def __str__(self):
-        msg = "[Meergo] {0})"
+        msg = "[Krenalis] {0})"
         return msg.format(self.message)
 
 

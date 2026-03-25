@@ -1,8 +1,8 @@
-﻿# Meergo Python SDK
+﻿# Krenalis Python SDK
 
-The Meergo Python SDK lets you send customer event data from your Python applications to your specified destinations.
+The Krenalis Python SDK lets you send customer event data from your Python applications to your specified destinations.
 
-## Install the Meergo SDK
+## Install the Krenalis SDK
 
 ```bash
 pip3 install git+https://github.com/krenalis/analytics-python
@@ -10,7 +10,7 @@ pip3 install git+https://github.com/krenalis/analytics-python
 
 ## Using the SDK
 
-💡 We recommend referring to the [Meergo documentation](https://krenalis.com) for information on using this SDK.
+💡 We recommend referring to the [Krenalis documentation](https://krenalis.com) for information on using this SDK.
 
 It's more comprehensive and provides a general overview as well as a step-by-step guide on how to use this SDK.
 
@@ -27,7 +27,7 @@ analytics.track('er56789012', 'Product added to cart', {
 
 ## Report an issue
 
-To file an issue about the Python SDK for Meergo, please refer to the issues in the main Meergo repository:
+To file an issue about the Python SDK for Krenalis, please refer to the issues in the main Krenalis repository:
 
 [🐞 https://github.com/krenalis/krenalis/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk](https://github.com/krenalis/krenalis/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk)
 
