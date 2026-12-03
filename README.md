@@ -25,12 +25,6 @@ analytics.track('er56789012', 'Product added to cart', {
 })
 ```
 
-## Report an issue
-
-To file an issue about the Python SDK for Krenalis, please refer to the issues in the main Krenalis repository:
-
-[🐞 https://github.com/krenalis/krenalis/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk](https://github.com/krenalis/krenalis/issues?q=is%3Aissue%20state%3Aopen%20label%3Apython-sdk)
-
 ## License
 
 ```
